@@ -1,0 +1,21 @@
+services:
+  db:
+    image: mysql:8.0
+    environment:
+      # Значения передаются из окружения терминала при запуске Compose.
+      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD:?Set MYSQL_ROOT_PASSWORD}
+      MYSQL_DATABASE: php_lesson_62
+      MYSQL_USER: lesson62
+      MYSQL_PASSWORD: ${MYSQL_PASSWORD:?Set MYSQL_PASSWORD}
+    ports:
+      # Порт контейнера 3306 доступен только на локальном компьютере.
+      - "127.0.0.1:33062:3306"
+    volumes:
+      # Именованный том сохраняет данные при пересоздании контейнера.
+      - mysql-data:/var/lib/mysql
+      # SQL-файлы доступны в интерактивном клиенте через команду SOURCE.
+      - ./schema.sql:/lesson/schema.sql:ro
+      - ./queries.sql:/lesson/queries.sql:ro
+
+volumes:
+  mysql-data:
