@@ -1,0 +1,35 @@
+services:
+  db:
+    image: mysql:8.0
+    environment:
+      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD:?Set MYSQL_ROOT_PASSWORD}
+      MYSQL_DATABASE: php_lesson_63
+      MYSQL_USER: lesson63
+      MYSQL_PASSWORD: ${MYSQL_PASSWORD:?Set MYSQL_PASSWORD}
+    ports:
+      # Для PHP, запущенного на компьютере, используется локальный порт 33063.
+      - "127.0.0.1:33063:3306"
+    volumes:
+      - mysql-data:/var/lib/mysql
+      - ./schema.sql:/lesson/schema.sql:ro
+
+  app:
+    # Дополнительный вариант запуска примеров внутри контейнера PHP.
+    profiles: ["php"]
+    build:
+      context: .
+    working_dir: /lesson
+    environment:
+      # Внутри сети Compose имя сервиса db указывает на контейнер MySQL.
+      DB_HOST: db
+      DB_PORT: 3306
+      DB_PASSWORD: ${MYSQL_PASSWORD:?Set MYSQL_PASSWORD}
+    volumes:
+      - ./:/lesson:ro
+    depends_on:
+      - db
+    ports:
+      - "127.0.0.1:8000:8000"
+
+volumes:
+  mysql-data:
