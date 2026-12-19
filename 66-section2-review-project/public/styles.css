@@ -1,0 +1,207 @@
+:root {
+    font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+    color: #172033;
+    background: #f3f5f8;
+    font-synthesis: none;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+}
+
+.page {
+    max-width: 1120px;
+    margin: 0 auto;
+    padding: 48px 24px;
+}
+
+.page-header h1 {
+    margin: 0;
+    font-size: clamp(1.8rem, 3vw, 2.4rem);
+    letter-spacing: -0.035em;
+}
+
+.page-header p,
+.hint {
+    color: #5e6a7c;
+}
+
+.page-header p {
+    margin: 8px 0 30px;
+}
+
+.upload-panel,
+.report-panel {
+    background: #fff;
+    border: 1px solid #dfe4ea;
+    border-radius: 12px;
+    padding: 24px;
+    margin-bottom: 20px;
+}
+
+h2 {
+    margin: 0 0 16px;
+    font-size: 1.15rem;
+}
+
+form {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+label {
+    font-weight: 600;
+}
+
+input[type="file"] {
+    flex: 1 1 270px;
+    min-width: 0;
+    border: 1px solid #cbd4df;
+    border-radius: 7px;
+    padding: 8px;
+    font: inherit;
+}
+
+input::file-selector-button {
+    margin-right: 10px;
+    border: 0;
+    border-radius: 4px;
+    background: #e7edf5;
+    padding: 7px 10px;
+    color: #24334d;
+    cursor: pointer;
+}
+
+button {
+    background: #174e97;
+    color: white;
+    border: 0;
+    border-radius: 7px;
+    padding: 12px 18px;
+    font: inherit;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+button:hover {
+    background: #133e77;
+}
+
+button:focus-visible,
+input:focus-visible {
+    outline: 3px solid #76a9fa;
+    outline-offset: 3px;
+}
+
+.hint {
+    margin: 12px 0 0;
+    font-size: 0.875rem;
+}
+
+.error {
+    color: #9c2828;
+    background: #fdf2f2;
+    border: 1px solid #f3c6c6;
+    border-radius: 7px;
+    padding: 12px;
+    margin: 16px 0 0;
+}
+
+.report-header {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 12px;
+}
+
+.report-header p {
+    font-size: 0.9rem;
+    color: #5e6a7c;
+    margin: 0;
+}
+
+.table-scroll {
+    overflow-x: auto;
+}
+
+table {
+    width: 100%;
+    min-width: 520px;
+    border-collapse: collapse;
+    text-align: left;
+}
+
+thead {
+    background: #f0f3f7;
+    color: #465369;
+}
+
+th,
+td {
+    padding: 12px 15px;
+    border-bottom: 1px solid #e6eaf0;
+}
+
+tbody tr:hover {
+    background: #f8fafc;
+}
+
+td:first-child,
+td:nth-child(2) {
+    white-space: nowrap;
+}
+
+.amount {
+    text-align: right;
+    white-space: nowrap;
+    font-variant-numeric: tabular-nums;
+    font-weight: 600;
+}
+
+.income {
+    color: #176b3a;
+}
+
+.expense {
+    color: #b32626;
+}
+
+.neutral {
+    color: #526075;
+}
+
+tfoot th {
+    text-align: right;
+}
+
+.net-row {
+    background: #eef3fb;
+    font-size: 1.1rem;
+}
+
+.empty {
+    padding: 28px;
+    text-align: center;
+    color: #5e6a7c;
+}
+
+@media (max-width: 600px) {
+    .page {
+        padding: 24px 12px;
+    }
+
+    .upload-panel,
+    .report-panel {
+        padding: 16px;
+    }
+
+    button {
+        width: 100%;
+    }
+}
