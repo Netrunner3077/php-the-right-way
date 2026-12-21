@@ -2,9 +2,6 @@
 
 declare(strict_types=1);
 
-// Первые n чисел Фибоначчи с отдельной обработкой граничных случаев.
-
-/** @return list<int|float> */
 function getFibonacciIterative(int $n): array
 {
     if ($n <= 0) {
@@ -19,7 +16,6 @@ function getFibonacciIterative(int $n): array
     $current = 1;
     $sequence = [$previous, $current];
 
-    // Храним два последних числа, чтобы вычислить следующее.
     for ($i = 2; $i < $n; $i++) {
         $next = $previous + $current;
         $sequence[] = $next;
