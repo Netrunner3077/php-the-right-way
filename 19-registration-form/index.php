@@ -2,8 +2,6 @@
 
 declare(strict_types=1);
 
-// Обработка POST-запроса, проверка и сохранение введённых значений.
-
 $name = '';
 $email = '';
 $age = '';
@@ -11,7 +9,6 @@ $errors = [];
 $success = false;
 
 if (($_SERVER['REQUEST_METHOD'] ?? 'GET') === 'POST') {
-    // POST-параметры могут быть массивами. Для формы принимаем только строки.
     $name = is_string($_POST['name'] ?? null) ? $_POST['name'] : '';
     $email = is_string($_POST['email'] ?? null) ? $_POST['email'] : '';
     $age = is_string($_POST['age'] ?? null) ? $_POST['age'] : '';
@@ -41,7 +38,6 @@ if (($_SERVER['REQUEST_METHOD'] ?? 'GET') === 'POST') {
     $success = $errors === [];
 }
 
-// Экранируем данные пользователя перед вставкой в HTML-атрибуты.
 function escapeHtml(string $value): string
 {
     return htmlspecialchars($value, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8');
