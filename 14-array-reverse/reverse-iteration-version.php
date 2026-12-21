@@ -2,11 +2,8 @@
 
 declare(strict_types=1);
 
-// Переворот массива обходом в обратном порядке.
-
 function reverseArrayByIteration(array $array): array
 {
-    // Получаем последовательные индексы даже при исходных строковых ключах.
     $values = array_values($array);
     $result = [];
 

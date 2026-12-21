@@ -2,10 +2,7 @@
 
 declare(strict_types= 1);
 
-// Перевернуть массив
-
 $arr = [1, 2, 3, 4, 5];
-// Сделай так, чтобы он стал [5, 4, 3, 2, 1]
 
 function reverseArray(array $arr): array{
     $result = $arr;
