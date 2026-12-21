@@ -2,9 +2,6 @@
 
 declare(strict_types=1);
 
-// Поиск максимального элемента через array_walk().
-
-/** @param array<int|float> $numbers */
 function findMaxWithWalk(array $numbers): int|float
 {
     if ($numbers === []) {
@@ -13,7 +10,6 @@ function findMaxWithWalk(array $numbers): int|float
 
     $max = reset($numbers);
 
-    // use (&$max) позволяет анонимной функции обновлять внешнюю переменную.
     array_walk($numbers, function (int|float $number) use (&$max): void {
         if ($number > $max) {
             $max = $number;
