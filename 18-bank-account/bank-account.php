@@ -2,8 +2,6 @@
 
 declare(strict_types=1);
 
-// Банковский счёт с обработкой недопустимых операций.
-
 class BankAccount
 {
     private float $balance;
@@ -23,7 +21,6 @@ class BankAccount
             throw new InvalidArgumentException('Сумма пополнения должна быть положительным конечным числом');
         }
 
-        // Проверяем новый баланс до изменения свойства.
         $newBalance = $this->balance + $amount;
 
         if (!is_finite($newBalance)) {
