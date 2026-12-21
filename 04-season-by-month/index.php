@@ -2,10 +2,7 @@
 
 declare(strict_types=1);
 
-// Определение сезона по месяцу:
-
 $month = 3;
-// Выведи "Зима", "Весна", "Лето" или "Осень" в зависимости от номера месяца
 
 function getSeasonByMonth(int $month): string {
     switch ($month) {

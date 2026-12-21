@@ -2,15 +2,12 @@
 
 declare(strict_types=1);
 
-// Определение сезона с ранним выходом из функции.
-
 function getSeasonEarlyReturn(int $month): string
 {
     if ($month < 1 || $month > 12) {
         return 'Неправильный номер месяца';
     }
 
-    // После return остальные проверки не выполняются.
     if ($month === 12 || $month <= 2) {
         return 'Зима';
     }

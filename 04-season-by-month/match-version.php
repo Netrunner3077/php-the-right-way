@@ -2,8 +2,6 @@
 
 declare(strict_types=1);
 
-// Определение сезона через выражение match.
-
 function getSeasonMatch(int $month): string
 {
     return match ($month) {
