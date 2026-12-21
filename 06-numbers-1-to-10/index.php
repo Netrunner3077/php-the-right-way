@@ -2,8 +2,6 @@
 
 declare(strict_types=1);
 
-// Вывести числа от 1 до 10, используя for или while:
-
 function outputNumbersViaFor(int $number): void {
     for ($i = 1; $i <= $number; $i++) {
         echo "{$i}" . " ";
