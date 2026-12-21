@@ -2,12 +2,9 @@
 
 declare(strict_types=1);
 
-// Калькулятор:
-
 $a = 10;
 $b = 5;
-$operator = '+';    // Возможные значения: '+', '-', '*', '/'
-// В зависимости от оператора выведи результат операции $a и $b
+$operator = '+';
 
 function calculator(int|float $a, int|float $b, string $operator): int|float|string {
     switch ($operator) {
