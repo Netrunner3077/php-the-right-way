@@ -2,9 +2,6 @@
 
 declare(strict_types=1);
 
-// Матрица умножения 10 × 10 с табуляцией.
-
-/** @return list<list<int>> */
 function buildMultiplicationMatrix(): array
 {
     $matrix = [];
@@ -24,7 +21,6 @@ function buildMultiplicationMatrix(): array
 
 $matrix = buildMultiplicationMatrix();
 
-// В браузере сохраняем табуляции и переводы строк.
 $isBrowser = PHP_SAPI !== 'cli';
 
 if ($isBrowser) {

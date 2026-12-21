@@ -2,10 +2,7 @@
 
 declare(strict_types=1);
 
-// Вывести таблицу умножения для числа N:
-
 $n = 7;
-// Выведи таблицу умножения от 1 до 10 для числа $n
 
 function printMultiplicationTable(int $n): void {
     for ($i = 1; $i <= 10; $i++) {
