@@ -2,8 +2,6 @@
 
 declare(strict_types=1);
 
-// Проверка чётности с прямым возвратом результата сравнения.
-
 function isEvenNumber(int $number): bool
 {
     return $number % 2 === 0;
