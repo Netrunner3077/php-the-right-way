@@ -2,8 +2,6 @@
 
 declare(strict_types=1);
 
-// Базовый класс хранит общие свойства домашних животных.
-
 class Animal
 {
     protected string $name;
